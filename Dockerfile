@@ -4,14 +4,13 @@ RUN apk add --no-cache git bash
 
 WORKDIR /app
 
-RUN npm install -g @angular/cli
-
 COPY package*.json ./
 RUN npm install
+# Mantido para não partir o build. Idealmente corre "ng add @angular/material" no projeto e apaga esta linha.
 RUN npm install @angular/material @angular/cdk
 
 COPY . .
 
 EXPOSE 4200
 
-CMD ["ng", "serve", "--host", "0.0.0.0"]
+CMD ["npx", "ng", "serve", "--host", "0.0.0.0", "--poll", "2000"]

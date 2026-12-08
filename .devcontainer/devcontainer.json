@@ -3,6 +3,8 @@
   "dockerComposeFile": "../docker-compose.yml",
   "service": "angular-app",
   "workspaceFolder": "/app",
+  "overrideCommand": true,
+  "postAttachCommand": "npx ng serve --host 0.0.0.0 --poll 2000",
   "customizations": {
     "vscode": {
       "extensions": [
